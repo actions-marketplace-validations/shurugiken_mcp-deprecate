@@ -1,5 +1,5 @@
 name: "MCP Deprecate"
-description: "Fail CI when an MCP server uses protocol features removed or deprecated by the 2026-07-28 spec release candidate."
+description: "Fail CI when an MCP server uses protocol features removed or deprecated by the 2026-07-28 spec."
 author: "Kwashawn Warren"
 branding:
   icon: "alert-triangle"

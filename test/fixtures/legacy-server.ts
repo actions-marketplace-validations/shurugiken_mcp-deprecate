@@ -1,5 +1,5 @@
 // A deliberately out-of-date MCP server fixture. Every block below uses a
-// feature the 2026-07-28 RC removed or deprecated. Used by the test suite to
+// feature the 2026-07-28 specification removed or deprecated. Used by the test suite to
 // confirm the scanner fires. This file is scanned as text, not executed.
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";

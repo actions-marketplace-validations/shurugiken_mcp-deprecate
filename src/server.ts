@@ -66,7 +66,7 @@ server.registerTool(
           ? s.warnings === 0
             ? "No known markers of removed or deprecated features."
             : "No breaking removals, but deprecated features are in use — plan migration."
-          : "Uses features removed in the release candidate — breaking against a final-spec server.",
+          : `Uses features removed in the ${SPEC_TARGET} specification. These features break against that version.`,
       };
       return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] };
     } catch (e) {

@@ -1,5 +1,5 @@
-// A minimal, RC-compliant MCP server fixture. Contains none of the deprecated
-// or removed protocol markers — scanning it should produce zero findings.
+// A minimal server fixture for the 2026-07-28 specification.
+// Scanning it should produce zero findings.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
