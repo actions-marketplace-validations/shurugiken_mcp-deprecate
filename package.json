@@ -1,7 +1,7 @@
 {
   "name": "mcp-deprecate",
   "version": "0.1.0",
-  "description": "Scan an MCP server for protocol features deprecated or removed by the 2026-07-28 spec release candidate, and emit a dated migration checklist. CLI + GitHub Action + MCP server.",
+  "description": "Scan an MCP server for protocol features deprecated or removed by the 2026-07-28 spec, and emit a dated migration checklist. CLI + GitHub Action + MCP server.",
   "type": "module",
   "bin": {
     "mcp-deprecate": "dist/cli.js",

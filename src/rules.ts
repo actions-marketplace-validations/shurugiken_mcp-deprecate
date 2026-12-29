@@ -1,17 +1,11 @@
 /**
- * Rule table for the MCP 2026-07-28 specification release candidate.
+ * Rule table for the MCP 2026-07-28 specification.
  *
- * Every rule is sourced from the official changelog
- * (https://modelcontextprotocol.io/specification/draft/changelog) and the RC
- * announcement (https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/).
+ * Changelog: https://modelcontextprotocol.io/specification/2026-07-28/changelog
  *
- * Two severities, and the distinction matters:
- *   - "removed"  -> severity "error":   breaking. The feature is gone in the RC;
- *                                       code using it fails against a 2026-07-28 server.
- *   - "deprecated" -> severity "warning": still works. Annotation-only under the
- *                                       feature lifecycle policy (SEP-2596); a feature
- *                                       must stay Deprecated >= 12 months before it is
- *                                       eligible for removal. Plan the migration, don't panic.
+ * Removed features produce errors because they break against the 2026-07-28 specification.
+ * Deprecated features still work and produce warnings. Under SEP-2596, most
+ * stay deprecated for at least 12 months before they are eligible for removal.
  *
  * Detection is signature-based (distinctive protocol method strings, headers,
  * error codes, and official TypeScript SDK schema symbols). This favors precision
@@ -33,7 +27,7 @@ export interface Rule {
   id: string;
   /** Human-readable feature name. */
   feature: string;
-  /** Lifecycle state in the 2026-07-28 RC. */
+  /** Lifecycle state in the 2026-07-28 specification. */
   kind: Kind;
   /** error = breaking now; warning = deprecated, still works. */
   severity: Severity;
@@ -53,18 +47,17 @@ export interface Rule {
   docs: string;
 }
 
-/** The spec revision this tool targets — the 2026-07-28 release candidate. */
+/** The specification revision this tool targets. */
 export const SPEC_TARGET = "2026-07-28";
 
 /**
- * Default minimum window (months) a feature stays Deprecated before removal (SEP-2596).
- * Some features differ from this floor via a transition provision — e.g. the HTTP+SSE
- * transport (deprecated 2025-03-26, before this policy) is removable three months after
- * SEP-2596 reaches Final (see mcp-2596-http-sse-transport).
+ * Default minimum deprecation window in months under SEP-2596.
+ * The HTTP+SSE transport has a three-month window that has ended, so the next
+ * specification version can remove it.
  */
 export const DEPRECATION_WINDOW_MONTHS = 12;
 
-const CHANGELOG = "https://modelcontextprotocol.io/specification/draft/changelog";
+const CHANGELOG = "https://modelcontextprotocol.io/specification/2026-07-28/changelog";
 
 export const rules: Rule[] = [
   // ---------------------------------------------------------------------------
@@ -264,7 +257,7 @@ export const rules: Rule[] = [
     summary:
       "The resource-not-found error code changes from the MCP-custom -32002 to the JSON-RPC standard -32602 (Invalid Params).",
     replacement:
-      "Return -32602 (Invalid Params) for a missing resource, aligning with the JSON-RPC 2.0 specification. (The unrelated -32001/-32003/-32004 renumbering is covered separately under SEP-2575.)",
+      "Return -32602 (Invalid Params) for a missing resource, aligning with the JSON-RPC 2.0 specification. See the manual review list for the separate renumbering of -32001, -32003, and -32004.",
     confidence: "medium",
     patterns: ["(?<![\\w-])-32002(?![\\w.-])"],
     // Verified: PR #2164 is titled "SEP-2164: Standardize resource not found error
@@ -281,7 +274,7 @@ export const rules: Rule[] = [
     summary:
       "The -32042 'URL elicitation required' error code (2025-11-25 experimental only) is removed; implementations MUST NOT emit it.",
     replacement:
-      "Drop -32042. URL-mode elicitation is replaced by the Multi Round-Trip Requests (MRTR) pattern (SEP-2322).",
+      "Drop -32042. URL-mode elicitation now uses the Multi Round-Trip Requests (MRTR) pattern (SEP-2322).",
     confidence: "medium",
     patterns: ["(?<![\\w-])-32042(?![\\w.-])"],
     docs: CHANGELOG,
@@ -341,12 +334,11 @@ export const rules: Rule[] = [
     kind: "deprecated",
     severity: "warning",
     sep: "SEP-2596",
-    // Targets the RC; this transport was originally deprecated 2025-03-26 (see summary).
     specVersion: SPEC_TARGET,
     summary:
       "The HTTP+SSE transport (deprecated since 2025-03-26) is reclassified as Deprecated under the feature lifecycle policy.",
     replacement:
-      "Migrate to the Streamable HTTP transport. Earliest removal: three months after SEP-2596 reaches Final — sooner than the standard 12-month window. The deprecated features registry (modelcontextprotocol.io/specification/draft/deprecated) is the authoritative source for the exact date.",
+      "Migrate to the Streamable HTTP transport. Its three-month window under SEP-2596 has ended, so the next specification version can remove it. See the deprecated features registry (modelcontextprotocol.io/specification/2026-07-28/deprecated).",
     confidence: "high",
     patterns: ["(?<![\\w])SSEServerTransport(?![\\w])", "(?<![\\w])SSEClientTransport(?![\\w])"],
     docs: CHANGELOG,
@@ -357,7 +349,6 @@ export const rules: Rule[] = [
     kind: "deprecated",
     severity: "warning",
     sep: "SEP-2596",
-    // Targets the RC; originally deprecated 2025-11-25 (see summary).
     specVersion: SPEC_TARGET,
     summary:
       'The includeContext values "thisServer" and "allServers" (soft-deprecated since 2025-11-25) are now Deprecated. They will be removed no later than the Sampling feature.',
@@ -406,9 +397,9 @@ export const advisories: Advisory[] = [
   },
   {
     title: "Error code renumbering",
-    sep: "2026-07-28 RC",
+    sep: "2026-07-28 changelog",
     detail:
-      "HeaderMismatch -32001 -> -32020, MissingRequiredClientCapability -32003 -> -32021, UnsupportedProtocolVersion -32004 -> -32022. Range -32020..-32099 is now reserved for the MCP spec. (The -32002 resource-not-found code is separately changed to -32602 — see the mcp-2164-error-32002 rule.)",
+      "This change only affects code written against an earlier draft of this version. HeaderMismatch -32001 -> -32020, MissingRequiredClientCapability -32003 -> -32021, UnsupportedProtocolVersion -32004 -> -32022. Range -32020..-32099 is now reserved for the MCP specification. See the mcp-2164-error-32002 rule for the separate move from -32002 to -32602 for missing resources.",
   },
   {
     title: "OAuth 2.0 Dynamic Client Registration (RFC 7591) is deprecated",

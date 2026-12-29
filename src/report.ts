@@ -64,7 +64,7 @@ function renderText(findings: Finding[], target: string | undefined, showAdvisor
     `Summary: ${s.errors} error(s), ${s.warnings} warning(s) across ${s.filesWithFindings} file(s).`,
   );
   lines.push(
-    `  error   = removed in ${SPEC_TARGET} (breaking against a final-spec server).`,
+    `  error   = removed in the ${SPEC_TARGET} specification (breaking).`,
   );
   lines.push(
     `  warning = deprecated; still works. Earliest removal varies by feature — at least ${DEPRECATION_WINDOW_MONTHS} months for most, shorter for some (e.g. HTTP+SSE); see the linked SEP.`,
@@ -97,7 +97,7 @@ function renderMarkdown(
   );
   md.push("");
   md.push(
-    `- **error** — removed in ${SPEC_TARGET}; breaking against a final-spec server.`,
+    `- **error** (breaking). Removed in the ${SPEC_TARGET} specification.`,
   );
   md.push(
     `- **warning** — deprecated; still works. Earliest removal varies by feature — at least ${DEPRECATION_WINDOW_MONTHS} months for most, shorter for some (e.g. HTTP+SSE); see the linked SEP.`,

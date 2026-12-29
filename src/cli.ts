@@ -18,7 +18,7 @@ interface Options {
 const HELP = `mcp-deprecate v${VERSION}
 
 Scan an MCP server for protocol features deprecated or removed by the
-${SPEC_TARGET} specification release candidate, and emit a migration checklist.
+${SPEC_TARGET} specification. Prints a migration checklist.
 
 USAGE
   mcp-deprecate [path] [options]
